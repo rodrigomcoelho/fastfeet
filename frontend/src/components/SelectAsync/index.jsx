@@ -7,7 +7,7 @@ import { Select, Container } from './styles';
 
 export default function AsyncSelectInput({
   name,
-  label,
+  label = '',
   loadOptions,
   ...rest
 }) {
@@ -18,24 +18,16 @@ export default function AsyncSelectInput({
     registerField({
       name: fieldName,
       ref: selectRef.current,
-      path: 'select.state.value',
       getValue: ref => {
-        if (rest.isMulti) {
-          if (!ref.select.state.value) {
-            return [];
-          }
-          return ref.select.state.value.map(option => option.value);
-        }
-        if (!ref.select.state.value) {
-          return '';
-        }
-        return ref.select.state.value.value;
+        const selected = ref.getValue().map(option => option.value);
+        if (rest.isMulti) return selected;
+        return selected.length ? selected[0] : '';
       },
       clearValue(ref) {
-        ref.select.select.clearValue();
+        ref.clearValue();
       },
       setValue(ref, value) {
-        ref.select.select.setValue(value);
+        ref.setValue(value, 'select-option');
       },
     });
   }, [fieldName, registerField, rest.isMulti]);
@@ -61,8 +53,4 @@ AsyncSelectInput.propTypes = {
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
   loadOptions: PropTypes.func.isRequired,
-};
-
-AsyncSelectInput.defaultProps = {
-  label: '',
 };

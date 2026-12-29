@@ -2,17 +2,16 @@ import React, { useState } from 'react';
 import { MdDeleteForever } from 'react-icons/md';
 import PropTypes from 'prop-types';
 
-import { ButtonDelete } from './styles';
-
 import ConfirmDelete from '~/components/ConfirmDelete';
+import { ButtonDelete } from './styles';
 
 export default function DeleteOption({
   onDelete,
-  confirmSentence,
-  confirmTitle,
-  canCancel,
-  canConfirm,
-  deleteLabel,
+  confirmSentence = 'Você tem certeza?',
+  confirmTitle = 'Confirmar',
+  canCancel = true,
+  canConfirm = false,
+  deleteLabel = null,
 }) {
   const [show, setShow] = useState(false);
 
@@ -23,7 +22,7 @@ export default function DeleteOption({
           <ButtonDelete
             type="button"
             onClick={() => setShow(true)}
-            increaseWith={!deleteLabel}
+            $increaseWith={!deleteLabel}
           >
             <MdDeleteForever size={18} color="#DE3B3B" />
             {deleteLabel || 'Excluir'}
@@ -53,12 +52,4 @@ DeleteOption.propTypes = {
   canCancel: PropTypes.bool,
   canConfirm: PropTypes.bool,
   deleteLabel: PropTypes.string,
-};
-
-DeleteOption.defaultProps = {
-  confirmSentence: 'Você tem certeza?',
-  confirmTitle: 'Confirmar',
-  canCancel: true,
-  canConfirm: false,
-  deleteLabel: null,
 };

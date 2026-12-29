@@ -1,11 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { MdSearch, MdAdd } from 'react-icons/md';
 import PropTypes from 'prop-types';
 
 import { Container } from './styles';
 
-function SearchRecord({ placeHolder, to, name, onChange }) {
+function SearchRecord({
+  placeHolder = '',
+  to = '/',
+  name = 'unnamed',
+  onChange = () => {},
+}) {
   return (
     <Container>
       <input
@@ -28,13 +33,6 @@ SearchRecord.propTypes = {
   to: PropTypes.string,
   name: PropTypes.string,
   onChange: PropTypes.func,
-};
-
-SearchRecord.defaultProps = {
-  placeHolder: '',
-  to: '/',
-  name: 'unnamed',
-  onChange: () => {},
 };
 
 export default SearchRecord;

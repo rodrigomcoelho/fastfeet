@@ -4,12 +4,8 @@ export default async (req, res, next) => {
   try {
     const schema = Yup.object().shape({
       name: Yup.string().required(),
-      email: Yup.string()
-        .email()
-        .required(),
-      avatar_id: Yup.number()
-        .integer()
-        .positive(),
+      email: Yup.string().email().required(),
+      avatar_id: Yup.number().integer().positive(),
     });
 
     await schema.validate(req.body, { abortEarly: false });

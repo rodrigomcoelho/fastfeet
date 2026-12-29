@@ -15,10 +15,10 @@ import {
 function ConfirmDelete({
   title,
   children,
-  canCancel,
-  canConfirm,
-  onCancel,
-  onConfirm,
+  canCancel = true,
+  canConfirm = false,
+  onCancel = () => {},
+  onConfirm = () => {},
 }) {
   return (
     <>
@@ -48,13 +48,6 @@ ConfirmDelete.propTypes = {
   canConfirm: PropTypes.bool,
   onCancel: PropTypes.func,
   onConfirm: PropTypes.func,
-};
-
-ConfirmDelete.defaultProps = {
-  canCancel: true,
-  canConfirm: false,
-  onCancel: () => {},
-  onConfirm: () => {},
 };
 
 export default ConfirmDelete;

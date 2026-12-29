@@ -6,9 +6,9 @@ import { Container, Button } from './styles';
 export default function PaginationFooter({
   goBack,
   goNext,
-  pageNumber,
-  lengthData,
-  defaultLength,
+  pageNumber = 1,
+  lengthData = 0,
+  defaultLength = 1,
 }) {
   return (
     <Container>
@@ -33,10 +33,4 @@ PaginationFooter.propTypes = {
   pageNumber: PropTypes.number,
   lengthData: PropTypes.number,
   defaultLength: PropTypes.number,
-};
-
-PaginationFooter.defaultProps = {
-  pageNumber: 1,
-  lengthData: 0,
-  defaultLength: 1,
 };

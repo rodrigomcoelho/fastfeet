@@ -4,9 +4,8 @@ import { useDispatch } from 'react-redux';
 
 import { signOut } from '~/store/modules/auth/actions';
 
-import { Container, Content, StyledLink } from './styles';
-
 import logo from '~/assets/images/fastfeet-logo.png';
+import { Container, Content, StyledLink } from './styles';
 
 export default function Header() {
   const dispatch = useDispatch();

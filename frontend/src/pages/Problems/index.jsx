@@ -76,7 +76,7 @@ export default function Problems() {
         <label htmlFor="check-active">Pendentes</label>
       </ContainerCheck>
       <Table>
-        <Thead firstWith={230}>
+        <Thead $firstWith={230}>
           <tr>
             <th>Encomenda</th>
             <th>Problema</th>

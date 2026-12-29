@@ -1,30 +1,25 @@
-/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
-import { Redirect, Route } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router';
 import PropTypes from 'prop-types';
 
 import { store } from '../store';
 import DefaultLayout from '../pages/_layouts/default';
 import AuthLayout from '../pages/_layouts/auth';
 
-function RouteWrapper({ component: Component, isPrivate, ...rest }) {
+function RouteWrapper({ component: Component, isPrivate = false }) {
+  const params = useParams();
   const { signed } = store.getState().auth;
 
-  if (!signed && isPrivate) return <Redirect to="/" />;
+  if (!signed && isPrivate) return <Navigate to="/" replace />;
 
-  if (signed && !isPrivate) return <Redirect to="/deliveries" />;
+  if (signed && !isPrivate) return <Navigate to="/deliveries" replace />;
 
   const Layout = signed ? DefaultLayout : AuthLayout;
 
   return (
-    <Route
-      {...rest}
-      render={props => (
-        <Layout>
-          <Component {...props} />
-        </Layout>
-      )}
-    />
+    <Layout>
+      <Component match={{ params }} />
+    </Layout>
   );
 }
 
@@ -32,10 +27,6 @@ RouteWrapper.propTypes = {
   isPrivate: PropTypes.bool,
   component: PropTypes.oneOfType([PropTypes.element, PropTypes.func])
     .isRequired,
-};
-
-RouteWrapper.defaultProps = {
-  isPrivate: false,
 };
 
 export default RouteWrapper;

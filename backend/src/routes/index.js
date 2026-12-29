@@ -15,7 +15,7 @@ import CancelDeliveryController from '../app/controllers/CancelDeliveryControlle
 import ProblemController from '../app/controllers/ProblemController';
 
 import authMiddleware from '../app/middlewares/auth';
-import bruteForce from '../lib/Brute';
+import rateLimiter from '../lib/RateLimiter';
 
 import SessionStoreValidator from '../app/validators/SessionStore';
 import DeliveryStoreValidator from '../app/validators/DeliveryStore';
@@ -30,9 +30,16 @@ const router = new Router();
 
 const updateFile = multer(multerConfig);
 
+// 5 failed logins per 15 minutes per IP
+const bruteForce = rateLimiter({
+  prefix: 'rl:session:',
+  limit: 5,
+  skipSuccessfulRequests: true,
+});
+
 router.post(
   '/session',
-  bruteForce.prevent,
+  bruteForce,
   SessionStoreValidator,
   SessionController.store
 );

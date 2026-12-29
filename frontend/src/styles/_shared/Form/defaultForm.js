@@ -5,10 +5,10 @@ export const Content = styled.div`
   background-color: #fff;
   width: 100%;
   padding: 30px;
-  display: ${props => (props.grid ? 'grid' : 'flex')};
+  display: ${props => (props.$grid ? 'grid' : 'flex')};
   ${props =>
-    props.gridColumns
-      ? `grid-template-columns: repeat(${props.gridColumns}, 1fr)`
+    props.$gridColumns
+      ? `grid-template-columns: repeat(${props.$gridColumns}, 1fr)`
       : 'flex-direction:  column'};
 `;
 
@@ -22,10 +22,10 @@ export const Label = styled.div`
 export const View = styled.div`
   max-width: 100%;
 
-  ${props => (props.grid ? ` display: grid;` : '')}
+  ${props => (props.$grid ? ` display: grid;` : '')}
   ${props =>
-    props.gridSizeColumn
-      ? `grid-template-columns: ${props.gridSizeColumn};`
+    props.$gridSizeColumn
+      ? `grid-template-columns: ${props.$gridSizeColumn};`
       : ''}
-  ${props => (props.columnGap ? `column-gap:${props.columnGap}px; ` : '')}
+  ${props => (props.$columnGap ? `column-gap:${props.$columnGap}px; ` : '')}
 `;
