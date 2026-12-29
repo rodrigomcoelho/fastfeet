@@ -12,11 +12,12 @@ module.exports = (async () => {
   } = await getDefaultConfig();
   return {
     transformer: {
-      babelTransformerPath: require.resolve('react-native-svg-transformer'),
+      babelTransformerPath: require.resolve('react-native-svg-transformer/react-native'),
     },
     resolver: {
       assetExts: assetExts.filter((ext) => ext !== 'svg'),
-      sourceExts: [...sourceExts, 'svg'],
+      // cjs: entry points of axios 1.x and microdiff
+      sourceExts: [...sourceExts, 'svg', 'cjs'],
     },
   };
 })();

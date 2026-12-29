@@ -1,4 +1,4 @@
-import { API_HOST } from 'react-native-dotenv';
+import { API_HOST } from '@env';
 import axios from 'axios';
 
 const api = axios.create({ baseURL: API_HOST });
