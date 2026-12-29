@@ -8,12 +8,11 @@ import api from '~/services/api';
 import { FormContainer } from '~/styles/_shared/defaultContainer';
 import { Content, View } from '~/styles/_shared/Form/defaultForm';
 
-import { ButtonSection } from './styles';
-
 import BackButton from '~/components/BackButton';
 import SubmitButton from '~/components/SubmitButton';
 import Input from '~/components/Input';
 import Select from '~/components/SelectAsync';
+import { ButtonSection } from './styles';
 
 export default function Register() {
   const formRef = useRef(null);
@@ -73,7 +72,7 @@ export default function Register() {
           <SubmitButton />
         </ButtonSection>
         <Content>
-          <View grid gridSizeColumn="1fr 1fr" columnGap={30}>
+          <View $grid $gridSizeColumn="1fr 1fr" $columnGap={30}>
             <Select
               name="recipient_id"
               label="Destinatário"

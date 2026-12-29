@@ -22,7 +22,7 @@ export const Title = styled.p`
   font-weight: bold;
   line-height: 20px;
   ${props =>
-    props.upperCase && 'text-transform: uppercase; margin-bottom: 16px;'}
+    props.$upperCase && 'text-transform: uppercase; margin-bottom: 16px;'}
 `;
 
 export const Text = styled.p`

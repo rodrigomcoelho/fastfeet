@@ -2,7 +2,7 @@ import Reactotron from 'reactotron-react-js';
 import { reactotronRedux } from 'reactotron-redux';
 import reactotronReduxSaga from 'reactotron-redux-saga';
 
-if (process.env.NODE_ENV === 'development') {
+if (import.meta.env.DEV) {
   const tron = Reactotron.configure()
     .use(reactotronRedux())
     .use(reactotronReduxSaga())

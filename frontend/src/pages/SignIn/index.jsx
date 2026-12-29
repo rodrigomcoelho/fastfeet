@@ -2,12 +2,11 @@ import React, { useRef } from 'react';
 import * as Yup from 'yup';
 import { Form } from '@unform/web';
 import { useDispatch, useSelector } from 'react-redux';
-import { Label } from '../_layouts/auth/styles';
 import { signInRequest } from '~/store/modules/auth/actions';
+import Input from '~/components/Input';
+import { Label } from '../_layouts/auth/styles';
 
 import logo from '../../assets/images/fastfeet-logo.png';
-
-import Input from '~/components/Input';
 
 const schema = Yup.object().shape({
   email: Yup.string()

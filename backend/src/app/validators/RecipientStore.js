@@ -6,10 +6,7 @@ export default async (req, res, next) => {
       name: Yup.string().required(),
       street: Yup.string().required(),
       address1: Yup.string(),
-      number: Yup.number()
-        .required()
-        .positive()
-        .integer(),
+      number: Yup.number().required().positive().integer(),
       state: Yup.string().required(),
       city: Yup.string().required(),
       zipcode: Yup.string().required(),

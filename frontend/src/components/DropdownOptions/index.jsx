@@ -9,14 +9,14 @@ import DeleteOption from './DeleteOption';
 import ViewOption from './ViewOption';
 
 function DropdownOptions({
-  urlEdit,
+  urlEdit = null,
   onDelete,
-  content,
-  confirmSentence,
-  confirmTitle,
-  canCancel,
-  canConfirm,
-  deleteLabel,
+  content = null,
+  confirmSentence = 'Você tem certeza?',
+  confirmTitle = 'Confirmar',
+  canCancel = true,
+  canConfirm = false,
+  deleteLabel = null,
 }) {
   const [showOptions, setShowOptions] = useState(false);
 
@@ -59,16 +59,6 @@ DropdownOptions.propTypes = {
   canCancel: PropTypes.bool,
   canConfirm: PropTypes.bool,
   deleteLabel: PropTypes.string,
-};
-
-DropdownOptions.defaultProps = {
-  urlEdit: null,
-  content: null,
-  confirmSentence: 'Você tem certeza?',
-  confirmTitle: 'Confirmar',
-  canCancel: true,
-  canConfirm: false,
-  deleteLabel: null,
 };
 
 export default DropdownOptions;

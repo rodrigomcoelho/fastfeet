@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const ButtonDelete = styled.button`
   height: 100%;
-  width: ${props => (props.increaseWith ? '100%' : '190px')};
+  width: ${props => (props.$increaseWith ? '100%' : '190px')};
   background: none;
   border: none;
   /* padding: 10px 10px; */

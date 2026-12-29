@@ -14,7 +14,7 @@ export const Thead = styled.thead`
     padding-left: 15px;
 
     &:first-child {
-      ${props => (props.firstWith ? `width: ${props.firstWith}px;` : '')}
+      ${props => (props.$firstWith ? `width: ${props.$firstWith}px;` : '')}
     }
 
     &:last-child {

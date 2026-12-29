@@ -2,7 +2,7 @@ import React from 'react';
 import ReactModal from 'react-modal';
 import PropTypes from 'prop-types';
 import { parseISO, format } from 'date-fns';
-import ptBR from 'date-fns/locale/pt-BR';
+import { ptBR } from 'date-fns/locale';
 
 import { Content, Block, Title, Text, Signature } from './styles';
 
@@ -17,7 +17,11 @@ const customStyles = {
   },
 };
 
-export default function ModalView({ content, isOpen, onRequestClose }) {
+export default function ModalView({
+  content,
+  isOpen,
+  onRequestClose = () => {},
+}) {
   ReactModal.setAppElement('#root');
   const delivery = {
     ...content,
@@ -41,12 +45,10 @@ export default function ModalView({ content, isOpen, onRequestClose }) {
         >
           <Content>
             {problem ? (
-              <>
-                <Block>
-                  <Title upperCase>Visualizar Problema</Title>
-                  <Text>{problem}</Text>
-                </Block>
-              </>
+              <Block>
+                <Title $upperCase>Visualizar Problema</Title>
+                <Text>{problem}</Text>
+              </Block>
             ) : (
               <>
                 <Block>
@@ -91,8 +93,4 @@ ModalView.propTypes = {
   content: PropTypes.shape().isRequired,
   isOpen: PropTypes.bool.isRequired,
   onRequestClose: PropTypes.func,
-};
-
-ModalView.defaultProps = {
-  onRequestClose: () => {},
 };

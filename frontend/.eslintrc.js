@@ -3,22 +3,17 @@ module.exports = {
     browser: true,
     es6: true,
   },
-  extends: [,
-    'airbnb',
-    'prettier',
-    'prettier/react'
-  ],
+  extends: ['airbnb', 'prettier'],
   globals: {
     Atomics: 'readonly',
     SharedArrayBuffer: 'readonly',
     __DEV__: true,
   },
-  parser: 'babel-eslint',
   parserOptions: {
     ecmaFeatures: {
       jsx: true,
     },
-    ecmaVersion: 2018,
+    ecmaVersion: 2022,
     sourceType: 'module',
   },
   plugins: [
@@ -29,6 +24,12 @@ module.exports = {
     'jsx-a11y'
   ],
   rules: {
+    // rules added by newer eslint-config-airbnb that the existing code predates
+    'react/function-component-definition': 'off',
+    'react/jsx-no-bind': 'off',
+    'react/require-default-props': 'off',
+    'default-param-last': 'off',
+    'react/jsx-no-useless-fragment': 'off',
     'prettier/prettier': 'error',
     'react/jsx-filename-extension': ['warn', { extensions: ['.jsx', '.js'] }],
     'import/prefer-default-export': 'off',
@@ -52,9 +53,7 @@ module.exports = {
   },
   settings: {
     'import/resolver': {
-      'babel-plugin-root-import': {
-        rootPathSuffix: 'src'
-      },
+      alias: { map: [['~', './src']], extensions: ['.js', '.jsx'] },
     },
   },
 };

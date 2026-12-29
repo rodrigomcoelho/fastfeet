@@ -7,11 +7,11 @@ import api from '~/services/api';
 
 import { FormContainer } from '~/styles/_shared/defaultContainer';
 import { Content, View } from '~/styles/_shared/Form/defaultForm';
-import { ButtonSection } from './styles';
 import BackButton from '~/components/BackButton';
 import SubmitButton from '~/components/SubmitButton';
 import Input from '~/components/Input';
 import InputMask from '~/components/InputMask';
+import { ButtonSection } from './styles';
 
 export default function Register() {
   const formRef = useRef(null);
@@ -65,7 +65,7 @@ export default function Register() {
             label="Nome"
           />
 
-          <View grid gridSizeColumn="3fr 1fr 1fr" columnGap={13}>
+          <View $grid $gridSizeColumn="3fr 1fr 1fr" $columnGap={13}>
             <Input
               type="text"
               name="street"
@@ -83,7 +83,7 @@ export default function Register() {
             <Input type="text" name="address1" label="Complemento" />
           </View>
 
-          <View grid gridSizeColumn="1fr 1fr 1fr" columnGap={13}>
+          <View $grid $gridSizeColumn="1fr 1fr 1fr" $columnGap={13}>
             <Input
               type="text"
               name="city"
@@ -91,17 +91,11 @@ export default function Register() {
               label="Cidade"
             />
 
-            <Input
-              type="text"
-              name="state"
-              placeholder="MT"
-              label="Estado"
-            />
+            <Input type="text" name="state" placeholder="MT" label="Estado" />
 
             <InputMask
               type="text"
               name="zipcode"
-              mask="99999-999"
               // maskPlaceholder="99999-999"
               placeholder="78640-000"
               label="CEP"

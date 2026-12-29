@@ -1,25 +1,25 @@
 import styled from 'styled-components';
 
 export const TableDataStatus = styled.div.attrs(props => {
-  if (props.status === 'complete')
-    return { color: '#2CA42B', background: '#DFF0DF' };
-  if (props.status === 'pending')
-    return { color: '#C1BC35', background: '#F0F0DF' };
-  if (props.status === 'ongoing')
-    return { color: '#4D85EE', background: '#BAD2FF' };
-  if (props.status === 'canceled')
-    return { color: '#DE3B3B', background: '#FAB0B0' };
-  return { color: '#666', background: '#F0F0DF' };
+  if (props.$status === 'complete')
+    return { $color: '#2CA42B', $background: '#DFF0DF' };
+  if (props.$status === 'pending')
+    return { $color: '#C1BC35', $background: '#F0F0DF' };
+  if (props.$status === 'ongoing')
+    return { $color: '#4D85EE', $background: '#BAD2FF' };
+  if (props.$status === 'canceled')
+    return { $color: '#DE3B3B', $background: '#FAB0B0' };
+  return { $color: '#666', $background: '#F0F0DF' };
 })`
   max-width: 100%;
   max-height: 100%;
 
   > span {
     padding: 4px 8px 4px 0;
-    background-color: ${props => props.background};
+    background-color: ${props => props.$background};
     border-radius: 12px;
 
-    color: ${props => props.color};
+    color: ${props => props.$color};
 
     font-weight: bold;
 

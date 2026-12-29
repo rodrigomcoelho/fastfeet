@@ -5,9 +5,9 @@ import wordUpper from '~/libs/singleWordUpper';
 
 import { Container, Avatar, Initials } from './styles';
 
-export default function SmallPicture({ avatar, name }) {
+export default function SmallPicture({ avatar = { url: '' }, name }) {
   const { url } = avatar || '';
-  const initial = name ? wordUpper(name) : '^^' ;
+  const initial = name ? wordUpper(name) : '^^';
   return (
     <Container>
       {url ? <Avatar src={url} alt={name} /> : <Initials>{initial}</Initials>}
@@ -20,10 +20,4 @@ SmallPicture.propTypes = {
     url: PropTypes.string,
   }),
   name: PropTypes.string.isRequired,
-};
-
-SmallPicture.defaultProps = {
-  avatar: {
-    url: '',
-  },
 };

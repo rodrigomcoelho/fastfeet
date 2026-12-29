@@ -1,7 +1,7 @@
 import React from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
-import { Router } from 'react-router-dom';
+import { unstable_HistoryRouter as HistoryRouter } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 
 import './config/ReactotronConfig';
@@ -15,11 +15,11 @@ function App() {
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor}>
-        <Router history={history}>
+        <HistoryRouter history={history}>
           <Routes />
           <GlobalStyles />
           <ToastContainer autoClose={3000} />
-        </Router>
+        </HistoryRouter>
       </PersistGate>
     </Provider>
   );

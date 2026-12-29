@@ -7,7 +7,7 @@ import api from '~/services/api';
 import NoPreviewImage from './NoPreviewImage';
 import { Container } from './styles';
 
-const ImageInput = ({ name, ...rest }) => {
+const ImageInput = ({ name = 'avatar', ...rest }) => {
   const inputRef = useRef(null);
 
   const { fieldName, registerField, defaultValue, error } = useField(name);
@@ -71,10 +71,6 @@ const ImageInput = ({ name, ...rest }) => {
 
 ImageInput.propTypes = {
   name: PropTypes.string,
-};
-
-ImageInput.defaultProps = {
-  name: 'avatar',
 };
 
 export default ImageInput;

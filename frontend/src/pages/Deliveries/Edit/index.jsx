@@ -8,11 +8,11 @@ import api from '~/services/api';
 
 import { FormContainer } from '~/styles/_shared/defaultContainer';
 import { Content, View } from '~/styles/_shared/Form/defaultForm';
-import { ButtonSection } from './styles';
 import BackButton from '~/components/BackButton';
 import SubmitButton from '~/components/SubmitButton';
 import Select from '~/components/SelectAsync';
 import Input from '~/components/Input';
+import { ButtonSection } from './styles';
 
 export default function Edit({ match }) {
   const formRef = useRef(null);
@@ -24,16 +24,16 @@ export default function Edit({ match }) {
       formRef.current.setData(data);
 
       if (data.deliveryman)
-      formRef.current.setFieldValue('deliveryman_id', {
-        value: data.deliveryman.id,
-        label: data.deliveryman.name,
-      });
+        formRef.current.setFieldValue('deliveryman_id', {
+          value: data.deliveryman.id,
+          label: data.deliveryman.name,
+        });
 
       if (data.recipient)
-      formRef.current.setFieldValue('recipient_id', {
-        value: data.recipient.id,
-        label: data.recipient.name,
-      });
+        formRef.current.setFieldValue('recipient_id', {
+          value: data.recipient.id,
+          label: data.recipient.name,
+        });
     }
 
     getDelivery();
@@ -93,7 +93,7 @@ export default function Edit({ match }) {
           <SubmitButton />
         </ButtonSection>
         <Content>
-          <View grid gridSizeColumn="1fr 1fr" columnGap={30}>
+          <View $grid $gridSizeColumn="1fr 1fr" $columnGap={30}>
             <Select
               name="recipient_id"
               label="Destinatário"

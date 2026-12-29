@@ -16,17 +16,13 @@ class CompleteDeliveryController {
 
     const { filename: path, originalname: name } = req.file;
 
-    const {
-      product,
-      recipient_id,
-      start_date,
-      file,
-    } = await CompleteDeliveryService.run({
-      id,
-      path,
-      name,
-      end_date,
-    });
+    const { product, recipient_id, start_date, file } =
+      await CompleteDeliveryService.run({
+        id,
+        path,
+        name,
+        end_date,
+      });
 
     return res.json({ id, product, recipient_id, start_date, end_date, file });
   }
