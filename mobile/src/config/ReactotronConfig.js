@@ -1,4 +1,4 @@
-import { COMPUTER_IP } from 'react-native-dotenv';
+import { COMPUTER_IP } from '@env';
 import Reactotron, { trackGlobalErrors } from 'reactotron-react-native';
 import { reactotronRedux } from 'reactotron-redux';
 import reactotronReduxSaga from 'reactotron-redux-saga';
